@@ -27,31 +27,55 @@ class StoryList extends ConsumerWidget {
               padding: const EdgeInsets.symmetric(horizontal: 6),
               child: Column(
                 children: [
-                  Container(
-                    padding: const EdgeInsets.all(3),
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: LinearGradient(
-                        colors: [
-                          AppColors.storyGradientStart,
-                          AppColors.storyGradientEnd,
-                        ],
-                        begin: Alignment.bottomLeft,
-                        end: Alignment.topRight,
+                  Stack(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(3),
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          gradient: story.user.username == 'Your story'
+                              ? null
+                              : LinearGradient(
+                                  colors: [
+                                    AppColors.storyGradientStart,
+                                    AppColors.storyGradientEnd,
+                                  ],
+                                  begin: Alignment.bottomLeft,
+                                  end: Alignment.topRight,
+                                ),
+                          border: story.user.username == 'Your story' ? Border.all(color: AppColors.grey, width: 1) : null,
+                        ),
+                        child: Container(
+                          padding: const EdgeInsets.all(2),
+                          decoration: const BoxDecoration(
+                            color: AppColors.black,
+                            shape: BoxShape.circle,
+                          ),
+                          child: CircleAvatar(
+                            radius: 30,
+                            backgroundColor: AppColors.grey,
+                            backgroundImage: CachedNetworkImageProvider(story.user.profileImageUrl),
+                          ),
+                        ),
                       ),
-                    ),
-                    child: Container(
-                      padding: const EdgeInsets.all(2),
-                      decoration: const BoxDecoration(
-                        color: AppColors.black,
-                        shape: BoxShape.circle,
-                      ),
-                      child: CircleAvatar(
-                        radius: 30,
-                        backgroundColor: AppColors.grey,
-                        backgroundImage: CachedNetworkImageProvider(story.user.profileImageUrl),
-                      ),
-                    ),
+                      if (story.user.username == 'Your story')
+                        Positioned(
+                          right: 0,
+                          bottom: 0,
+                          child: Container(
+                            padding: const EdgeInsets.all(2),
+                            decoration: const BoxDecoration(
+                              color: AppColors.black,
+                              shape: BoxShape.circle,
+                            ),
+                            child: const CircleAvatar(
+                              radius: 10,
+                              backgroundColor: AppColors.blue,
+                              child: Icon(Icons.add, color: AppColors.white, size: 14),
+                            ),
+                          ),
+                        ),
+                    ],
                   ),
                   const SizedBox(height: 4),
                   Text(

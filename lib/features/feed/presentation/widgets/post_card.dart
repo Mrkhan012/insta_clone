@@ -132,15 +132,20 @@ class _PostCardState extends ConsumerState<PostCard> {
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       child: Row(
         children: [
-          IconButton(
-            icon: Icon(
-              widget.post.isLiked ? Icons.favorite : Icons.favorite_border,
-              color: widget.post.isLiked ? Colors.red : AppColors.white,
-            ),
+          _buildActionButton(
+            widget.post.isLiked ? Icons.favorite : Icons.favorite_border,
+            '${widget.post.likesCount}',
+            color: widget.post.isLiked ? Colors.red : AppColors.white,
             onPressed: () => ref.read(feedProvider.notifier).toggleLike(widget.post.id),
           ),
-          IconButton(
-            icon: const Icon(Icons.mode_comment_outlined, color: AppColors.white),
+          _buildActionButton(
+            Icons.mode_comment_outlined,
+            '${widget.post.commentsCount}',
+            onPressed: () => showUnimplementedSnackbar(context),
+          ),
+          _buildActionButton(
+            Icons.repeat,
+            '48', // Mocking repost count from image
             onPressed: () => showUnimplementedSnackbar(context),
           ),
           IconButton(
@@ -168,6 +173,25 @@ class _PostCardState extends ConsumerState<PostCard> {
             onPressed: () => ref.read(feedProvider.notifier).toggleSave(widget.post.id),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildActionButton(IconData icon, String label, {Color color = AppColors.white, VoidCallback? onPressed}) {
+    return InkWell(
+      onTap: onPressed,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+        child: Row(
+          children: [
+            Icon(icon, color: color, size: 26),
+            const SizedBox(width: 4),
+            Text(
+              label,
+              style: const TextStyle(color: AppColors.white, fontWeight: FontWeight.bold, fontSize: 14),
+            ),
+          ],
+        ),
       ),
     );
   }

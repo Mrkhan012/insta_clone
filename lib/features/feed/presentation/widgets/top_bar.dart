@@ -25,18 +25,44 @@ class TopBar extends StatelessWidget {
           ),
           Row(
             children: [
-              IconButton(
-                icon: const Icon(Icons.favorite_border, color: AppColors.white),
-                onPressed: () => showUnimplementedSnackbar(context),
-              ),
-              IconButton(
-                icon: const Icon(Icons.send_outlined, color: AppColors.white),
-                onPressed: () => showUnimplementedSnackbar(context),
-              ),
+              _buildIconWithBadge(Icons.favorite_border, context),
+              _buildIcon(Icons.send_outlined, context),
             ],
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildIcon(IconData icon, BuildContext context) {
+    return IconButton(
+      icon: Icon(icon, color: AppColors.white, size: 28),
+      onPressed: () => showUnimplementedSnackbar(context),
+    );
+  }
+
+  Widget _buildIconWithBadge(IconData icon, BuildContext context) {
+    return Stack(
+      alignment: Alignment.center,
+      children: [
+        IconButton(
+          icon: Icon(icon, color: AppColors.white, size: 28),
+          onPressed: () => showUnimplementedSnackbar(context),
+        ),
+        Positioned(
+          top: 10,
+          right: 10,
+          child: Container(
+            width: 8,
+            height: 8,
+            decoration: BoxDecoration(
+              color: Colors.red,
+              shape: BoxShape.circle,
+              border: Border.all(color: AppColors.black, width: 1.5),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
